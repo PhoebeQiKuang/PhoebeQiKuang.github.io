@@ -1,0 +1,12 @@
+---
+import illustration from "../assets/neighborhoods.svg?raw";
+import Page from "../layouts/Page.astro";
+import {projects, entryId} from "../data.js";
+---
+<Page title="Research"><h1>Research</h1><p>Selected projects in mathematical modeling and computational biology.</p>{projects.map(([title,lab,date,summary,repo], index)=><article id={entryId(title)} class:list={[{featured:index===0}]}>{index===0 && <figure><div class="illustration" role="img" aria-label="Schematic of a highlighted cell moving between two cellular neighborhoods." set:html={illustration}></div><figcaption>Synthetic transplantation, concept sketch</figcaption></figure>}<div><span class="meta">{date} / {lab}</span><h2>{title}</h2><p>{summary}</p>{repo && <a href={repo}>Project repository ↗</a>}</div></article>)}<p><a href="/publications/">Publications →</a></p></Page>
+
+<style>
+.featured{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem;align-items:center;}
+figure{margin:0;}figure img{display:block;width:100%;}figcaption{margin-top:.4rem;font-size:.76rem;color:var(--muted);}
+@media(max-width:650px){.featured{grid-template-columns:1fr;gap:1rem;}figure{max-width:25rem;}}
+</style>

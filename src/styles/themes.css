@@ -1,0 +1,23 @@
+:root {
+  --paper: #f6f8fc;
+  --ink: #192943;
+  --link: #244fa0;
+  --accent: #805124;
+  --muted: #4f607a;
+  --rule: #cad4e2;
+  --wash: #e4ebf5;
+}
+html[data-mode="night"] {
+  --paper: #101b31;
+  --ink: #e2eafa;
+  --link: #9fbdff;
+  --accent: #ebbe80;
+  --muted: #a8b8d3;
+  --rule: #374865;
+  --wash: #20324e;
+}
+html[data-mode="night"] {color-scheme:dark;}
+.illustration svg {display:block;width:100%;height:auto;border-radius:2px;}
+@media(max-width:650px){.hero .illustration{max-height:170px;overflow:hidden;}}
+
+#mode {width:2.25rem;height:2.25rem;align-self:center;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:50%;cursor:pointer;font:1.25rem/1 system-ui;}

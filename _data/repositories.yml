@@ -1,8 +1,0 @@
-# Optional: Display GitHub repositories on your site
-# github_users:
-#   - your-github-username
-
-# repo_description_lines_max: 2
-
-# github_repos:
-#   - owner/repo-name

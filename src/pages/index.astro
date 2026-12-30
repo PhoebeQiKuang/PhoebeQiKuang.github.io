@@ -1,0 +1,28 @@
+---
+import { projects, teaching, entryId } from "../data.js";
+import illustration from "../assets/field.svg?raw";
+import Page from "../layouts/Page.astro";
+---
+<Page title="About"><section class="hero"><div><h1>Phoebe Qi Kuang</h1><p class="meta">PhD student in Engineering Sciences and Applied Mathematics<br/>Northwestern University</p><p>I study how a cell’s surroundings shape its gene expression. In the Braun Lab, I use generative models to explore what happens when we move a cell into a different spatial environment.</p><a href="mailto:phoebekuang2030@u.northwestern.edu">Email</a> &nbsp; <a href="/cv/">Curriculum vitae</a></div><div class="illustration" aria-hidden="true" set:html={illustration}></div></section>
+{[{name:"Research", path:"/research/", entries:projects}, {name:"Teaching", path:"/teaching/", entries:teaching}].map(({name,path,entries}) =>
+  <section class="index-section">
+    <div class="index-heading"><h2>{name}</h2><a href={path}>All {name.toLowerCase()} →</a></div>
+    <ul>{entries.map(([title,place,date]) => <li><a class="index-item" href={path+"#"+entryId(title)}>
+      <span>{title}</span><small>{place}<br/> {date}</small>
+    </a></li>)}</ul>
+  </section>
+)}
+<section class="row"><h2 class="project"><img width="42" height="42" alt="" src="/project-infinity.svg"/><a href="https://projectinfty.github.io/">Project Infinity ↗</a></h2><p>My independent study library, with course notes, books, and things I build along the way.</p></section></Page>
+
+<style>
+.index-section {border-top:1px solid var(--rule);padding:1.4rem 0;}
+.index-heading,.index-item {display:flex;justify-content:space-between;align-items:baseline;gap:1.3rem;}
+.index-heading a {font-size:.88rem;}
+ul {list-style:none;margin:.7rem 0 0;padding:0;}
+li + li {border-top:1px solid var(--rule);}
+.index-item {align-items:center;padding:.8rem 0;text-decoration:none;}
+.index-item span {font:1.24rem/1.35 var(--heading-face,Georgia,serif);}
+.index-item:hover span,.index-item:focus-visible span {text-decoration:underline;}
+small {text-align:right;color:var(--muted);font-size:.8rem;flex:0 0 35%;}
+@media(max-width:560px){.index-item{display:grid;gap:.25rem;}small{text-align:left;}small br{display:none;}small br::after{content:" ";}}
+</style>

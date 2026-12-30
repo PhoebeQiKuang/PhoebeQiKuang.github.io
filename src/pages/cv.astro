@@ -1,0 +1,12 @@
+---
+import Page from "../layouts/Page.astro";
+import {projects,teaching} from "../data.js";
+const sections=[
+ ["Education",["PhD in Engineering Sciences and Applied Mathematics, Northwestern University (2025–present)","BS in Mathematics and Data Science, University of Wisconsin–Madison (2025)"]],
+ ["Selected research",projects.map(([title,lab,date])=>title+" — "+lab+", "+date)],
+ ["Teaching",teaching.map(([title,school,date])=>title+" — "+school+", "+date)],
+ ["Presentations",["Self-Calibrating Genetic Circuit Automated Design: With Active Learning Loop — Northwestern ESAM, 2026","Architectures of Robustness: Modeling Growth and Feedback in the Cyanobacterial Circadian Clock — Northwestern ESAM, 2025"]],
+ ["Selected honors",["Royal E. Cabell Fellowship, Northwestern University (2025)","Undergraduate Scholarship for Summer Study, UW–Madison (2024)"]]
+];
+---
+<Page title="CV"><h1>Curriculum vitae</h1><a class="pdf" href="/Phoebe-Kuang-CV.pdf"><svg viewBox="0 0 16 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 1h8l4 4v14H2z M10 1v5h4 M5 11h6 M5 14h6"/></svg>Full CV (PDF)</a><div class="cvnav">{sections.map(([name])=><a href={'#'+name.toLowerCase().replaceAll(' ','-')}>{name}</a>)}</div>{sections.map(([name,entries])=><section class="row" id={name.toLowerCase().replaceAll(' ','-')}><h2>{name}</h2><div>{entries.map(entry=><p>{entry}</p>)}</div></section>)}</Page>

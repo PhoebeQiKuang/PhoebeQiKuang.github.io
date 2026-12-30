@@ -1,0 +1,5 @@
+---
+import Page from "../layouts/Page.astro";
+import {teaching, entryId} from "../data.js";
+---
+<Page title="Teaching"><h1>Teaching</h1>{teaching.map(([title,school,date,description])=><article id={entryId(title)}><span class="meta">{date} / {school}</span><h2>{title}</h2><p>{description}</p></article>)}</Page>
